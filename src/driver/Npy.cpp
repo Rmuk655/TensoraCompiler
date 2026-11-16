@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <cstring>
+#include <exception>
 #include <fstream>
 #include <sstream>
 
@@ -107,11 +108,36 @@ bool read(const std::string& path, NpyArray& out, std::string& err) {
   std::string dim;
   while (std::getline(ss, dim, ',')) {
     if (dim.empty()) continue;
-    int64_t d = std::stoll(dim);
+    int64_t d = 0;
+    try {
+      d = std::stoll(dim);
+    } catch (const std::exception&) {
+      err = "'" + path + "' has an unreadable shape field";
+      return false;
+    }
+    if (d < 0) {
+      err = "'" + path + "' has a negative dimension in its shape";
+      return false;
+    }
+    if (d > 0 && count > INT64_MAX / d) {
+      err = "'" + path + "' has a shape that is too large";
+      return false;
+    }
     out.shape.push_back(d);
     count *= d;
   }
 
+  // Reject a shape that claims more data than the file holds before allocating.
+  {
+    const std::streampos here = in.tellg();
+    in.seekg(0, std::ios::end);
+    const std::streampos endPos = in.tellg();
+    in.seekg(here);
+    if (here < 0 || endPos < here || count > (static_cast<int64_t>(endPos - here)) / 4) {
+      err = "'" + path + "' has fewer data bytes than its shape declares";
+      return false;
+    }
+  }
   out.data.resize(static_cast<size_t>(count));
   in.read(reinterpret_cast<char*>(out.data.data()), static_cast<std::streamsize>(count) * 4);
   if (in.gcount() != static_cast<std::streamsize>(count) * 4) {

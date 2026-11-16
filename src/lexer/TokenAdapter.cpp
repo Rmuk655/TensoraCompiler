@@ -5,6 +5,7 @@
 
 #include <charconv>
 #include <optional>
+#include <exception>
 #include <string>
 
 #include "TensoraLexer.h"
@@ -94,7 +95,17 @@ Token adaptToken(antlr4::Token& antlrToken, const SourceBuffer& src, DiagnosticE
       diags.report(d);
     }
   } else if (t.kind == TokenKind::FloatLiteral) {
-    t.floatValue = std::stod(std::string(lexeme));
+    try {
+      t.floatValue = std::stod(std::string(lexeme));
+    } catch (const std::exception&) {
+      t.kind = TokenKind::Error;
+      Diagnostic d;
+      d.severity = Severity::Error;
+      d.code = DiagCode::LexFloatOutOfRange;
+      d.span = t.span;
+      d.message = "float literal '" + std::string(lexeme) + "' is out of range";
+      diags.report(d);
+    }
   } else if (t.kind == TokenKind::Error) {
     Diagnostic d;
     d.severity = Severity::Error;

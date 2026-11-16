@@ -36,7 +36,7 @@ public:
 // shared/Diagnostic.h
 enum class Severity { Error, Warning, Note };
 enum class DiagCode {                    // stable codes -> tested by category, not prose
-    LexIllegalChar, LexIntegerOverflow, ParseUnexpectedToken, ParseExpected,
+    LexIllegalChar, LexIntegerOverflow, LexFloatOutOfRange, ParseUnexpectedToken, ParseExpected,
     SemaUndefinedName, SemaRedeclaration, SemaArgCount, SemaArgKind,
     SemaTypeMismatch, SemaRankMismatch, SemaShapeMismatch, SemaAxisNameMismatch,
     SemaBroadcast, SemaReshapeCount, SemaTransposePerm, SemaAxisNotFound,

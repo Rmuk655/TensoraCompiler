@@ -45,6 +45,7 @@ inline const char* diagCodeName(DiagCode c) {
   case DiagCode::x: return #x;
     TENSORA_DIAG_NAME(LexIllegalChar)
     TENSORA_DIAG_NAME(LexIntegerOverflow)
+    TENSORA_DIAG_NAME(LexFloatOutOfRange)
     TENSORA_DIAG_NAME(ParseUnexpectedToken)
     TENSORA_DIAG_NAME(ParseExpected)
     TENSORA_DIAG_NAME(SemaUndefinedName)

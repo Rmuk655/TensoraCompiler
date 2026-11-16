@@ -5,6 +5,7 @@
 
 #include <charconv>
 #include <optional>
+#include <exception>
 #include <string>
 
 namespace tensora {
@@ -113,7 +114,19 @@ ast::ExprPtr AstBuilder::buildOperand(generated::TensoraParser::OperandContext* 
   // rule's try/catch block is local; see the matching note on
   // buildArgValue above). So this checks explicitly, instead of
   // assuming FLOAT_LITERAL() is non-null.
-  if (auto* f = ctx->FLOAT_LITERAL()) return makeScalar(std::stod(f->getText()), spanOf(ctx));
+  if (auto* f = ctx->FLOAT_LITERAL()) {
+    try {
+      return makeScalar(std::stod(f->getText()), spanOf(ctx));
+    } catch (const std::exception&) {
+      Diagnostic d;
+      d.severity = Severity::Error;
+      d.code = DiagCode::LexFloatOutOfRange;
+      d.span = spanOf(f);
+      d.message = "float literal '" + f->getText() + "' is out of range";
+      diags_.report(d);
+      return makeScalar(0.0, spanOf(ctx));
+    }
+  }
   return makeScalar(0.0, spanOf(ctx));
 }
 

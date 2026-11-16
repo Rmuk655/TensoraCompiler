@@ -15,6 +15,7 @@ enum class Severity { Error, Warning, Note };
 enum class DiagCode {
   LexIllegalChar,
   LexIntegerOverflow,
+  LexFloatOutOfRange,
   ParseUnexpectedToken,
   ParseExpected,
   SemaUndefinedName,
