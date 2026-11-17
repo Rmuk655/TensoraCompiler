@@ -183,8 +183,9 @@ endforeach()
 # suite stays green where they are not installed. These validate the IR (no
 # execution): full upstream lowering/execution pipelines are version-
 # sensitive and live in the independent-run demo, not the gated suite.
-find_program(TENSORA_MLIR_OPT mlir-opt PATHS /usr/lib/llvm-21/bin)
-find_program(TENSORA_LLVM_AS llvm-as PATHS /usr/lib/llvm-21/bin)
+find_program(TENSORA_MLIR_OPT NAMES mlir-opt-21 mlir-opt PATHS /usr/lib/llvm-21/bin)
+# Versioned names first: a plain llvm-as on PATH may be an older LLVM that rejects LLVM 21 IR.
+find_program(TENSORA_LLVM_AS NAMES llvm-as-21 llvm-as PATHS /usr/lib/llvm-21/bin)
 if(TENSORA_MLIR_OPT)
   add_test(NAME INT-IR-MLIR-STD COMMAND bash -c
     "$<TARGET_FILE:tensora> --emit-mlir ${CMAKE_SOURCE_DIR}/examples/mlp_concrete.tns | ${TENSORA_MLIR_OPT} -o /dev/null")

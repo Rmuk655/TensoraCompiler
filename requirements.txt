@@ -1,0 +1,10 @@
+# Python deps inferred from imports in the Python sources. Non-pip tools: C++ compiler + CMake (see CMakeLists.txt),
+# LLVM/MLIR if the build requests it. Install the CUDA torch build from https://pytorch.org if you have a GPU.
+numpy
+scipy
+matplotlib
+pillow
+torch
+torchvision
+transformers
+ultralytics
