@@ -175,6 +175,17 @@ make demo-independent # demos/07 -- feed Tensora's emitted MLIR/LLVM IR to upstr
 make benchmark        # measure Level-2 matmul-tiling speedup (not a CTest; see 07_DEVELOPMENT_ENVIRONMENT.md)
 ```
 
+Measured tiling speedup (1024x1024x1024 f32 matmul, best of 5 runs per
+config, results checked against the untiled output; Intel i7-13700H,
+WSL2, LLVM/MLIR 21; two separate runs):
+
+| Tile size | Time (s) | Speedup vs untiled |
+|---|---|---|
+| untiled | 2.28 to 2.36 | 1.00x |
+| 16x16x16 | 1.24 to 1.30 | 1.82x to 1.83x |
+| 32x32x32 | 1.22 to 1.25 | 1.88x to 1.89x |
+| 64x64x64 | 1.18 to 1.19 | **1.94x to 1.99x** |
+
 `make viz` gives the clearest picture of optimization: the Typed
 Computation Graph *before* and *after* the Level-1 passes, side by
 side. `make demo-independent` feeds Tensora's own emitted MLIR/LLVM IR
