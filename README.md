@@ -1,72 +1,68 @@
 # Tensora
 
-Tensora is a small, standalone declarative language — a teaching
-compiler's DSL, not a production framework — for describing
-machine-learning computation graphs over a fixed, closed set of
+Tensora is a small declarative language and compiler for machine-learning
+computation graphs. A `.tns` program is written over a fixed set of
 built-in tensor operators (`matmul`, `linear`, `relu`, `softmax`,
-`conv2d`, etc.). It is not a PyTorch front-end: it does not read
-PyTorch or any other existing framework's code, has no loops or
-user-defined functions, and cannot express anything outside that fixed
-operator set. What it does do for a `.tns` program written directly in
-this DSL: statically check the computation, keep verified semantic
-information in a typed graph IR, optimize that graph, and lower valid
-programs through MLIR and LLVM for native execution.
+`conv2d`, and others); it has no loops and no user-defined functions.
+The compiler statically checks shapes and types, builds a typed graph
+IR, optimizes that graph, and lowers it through MLIR and LLVM to a JIT
+run or a native object file. It targets forward (inference)
+computation only.
 
-**This is not an isolated toy — it interops with PyTorch today, at the
-data boundary, to run genuine end-to-end programs.** Train a model in
-PyTorch as usual, export its weights to `.npy` (one file per
-input/weight), and load them into a compiled Tensora program with
-`--data-dir` (see [docs/development/BUILD.md](docs/development/BUILD.md)).
-Tensora then statically verifies, optimizes, and runs that exact
-computation through MLIR/LLVM, and its result matches the PyTorch
-reference within floating-point tolerance. This is not a synthetic
-claim: eight demos under `demos/` are genuine, end-to-end, PyTorch-trained
-programs running through Tensora this way — a tabular MLP, a CNN image
-classifier, a fixed-grid CNN object detector (on synthetic shapes, then
-on real annotated photographs), a self-attention text classifier, a
-two-hop relational-reasoning model, and two demos built on one real
-self-attention block extracted from a genuine, third-party pretrained
-Transformer (`google/vit-base-patch16-224[-in21k]`) — checked against
-that model's own output on a real photograph and verified independently
-at all 12 encoder layers, then spliced into a **live** copy of that
-model mid-inference to confirm its real-world prediction survives
-unchanged.
-See
-[Real-World Inference Demos](#real-world-inference-demos) below for the
-full list, in order of difficulty. A
-deeper, compile-time integration (for example registering Tensora as a
-`torch.compile` backend, or converging with PyTorch's own MLIR path) is
-design work, not yet built — to be considered in future.
+What is in the repository:
 
-The expected high-level pipeline is:
+- **Front end**: an ANTLR grammar (`grammar/Tensora.g4`), an AST
+  builder, and a semantic analyzer that rejects shape and type errors
+  before any code is generated.
+- **Typed Computation Graph (TCG)**: the IR every later phase works on.
+- **Six graph passes** (`src/optimization/GraphPasses.cpp`), run by a
+  pass manager to a fixed point: dead-op elimination, reshape and
+  transpose cancellation, shape folding, element-wise fusion, and
+  linear+bias+activation fusion.
+- **MLIR lowering** to `func`/`linalg`/`tensor`/`arith`/`scf`, a matmul
+  tiling pass, and an optional affine/polyhedral path (`--polyhedral`).
+- **A CLI driver** with one `--emit-*` flag per phase (tokens, parse
+  tree, AST, symbols, graph before and after optimization, MLIR, LLVM IR).
+- **Eight end-to-end demos**: models trained in PyTorch, exported as
+  `.npy` weights, loaded with `--data-dir`, and run through Tensora; each
+  checks its output against the PyTorch reference within floating-point
+  tolerance. They range from a tabular MLP and a CNN classifier to a
+  self-attention block taken from a pretrained ViT-Base
+  (`google/vit-base-patch16-224[-in21k]`), checked at all 12 encoder
+  layers.
 
-``` text
-Tensora Source
-      ↓
-Lexer / Parser
-      ↓
-AST
-      ↓
-Semantic Analysis
-      ↓
-Typed Computation Graph
-      ↓
-Graph Optimization
-      ↓
-MLIR
-      ↓
-LLVM
-      ↓
-Native Execution
+Measured result: Level-2 matmul tiling runs a 1024x1024x1024 f32 matmul
+1.94x to 1.99x faster than the untiled lowering at 64x64x64 tiles
+(table under [Visualization, Independent Pipeline, and
+Benchmarks](#visualization-independent-pipeline-and-benchmarks)).
+
+Interop with PyTorch is at the data boundary only (`.npy` files).
+Registering Tensora as a `torch.compile` backend is not built; see
+[Known limitations](#known-limitations).
+
+```mermaid
+flowchart LR
+    A[".tns source"] --> B["ANTLR lexer/parser"]
+    B --> C["AST"]
+    C --> D["Semantic analysis<br/>shape and type checks"]
+    D --> E["Typed Computation Graph"]
+    E --> F["6 graph passes<br/>to a fixed point"]
+    F --> G["MLIR<br/>linalg / tensor / arith / scf"]
+    G --> H["matmul tiling<br/>or affine path"]
+    H --> I["LLVM IR"]
+    I --> J["JIT run or<br/>native object"]
+    W[".npy weights<br/>from PyTorch"] -.-> J
 ```
 
-The implementation targets forward computation for inference.
-Training, automatic differentiation, backpropagation, optimizers,
-distributed training, and production serving possible future extensions.
+Quick start (Ubuntu with LLVM/MLIR 21; details below):
 
-------------------------------------------------------------------------
+```bash
+cmake -S . -B build && cmake --build build -j "$(nproc)"
+ctest --test-dir build --output-on-failure
+./build/tensora --run examples/mlp_concrete.tns
+```
 
-## 0. Current Repository State
+## Implementation and build
 
 
 **Identity.** Source files use the `.tns` extension. The compiler binary
