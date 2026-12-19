@@ -190,7 +190,7 @@ this:
 4. **Finalize.** It runs `GraphVerifier` ([INTERFACES.md §3a.6](INTERFACES.md#3a6-construction-and-verification))
    on each graph and attaches the program to `out`.
 
-### 6.1 Required academic-compiler checks
+### 6.1 Required compiler checks
 
 - redeclaration (global names; [RM 3.6](../language/03_LANGUAGE_REFERENCE_MANUAL.md#36-name-and-scope-rules));
 - undefined identifier ([RM 3.6](../language/03_LANGUAGE_REFERENCE_MANUAL.md#36-name-and-scope-rules));

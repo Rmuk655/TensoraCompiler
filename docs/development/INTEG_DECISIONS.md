@@ -101,7 +101,7 @@ packages `llvm-21-dev`, `libmlir-21-dev`, `mlir-21-tools` all
 
 **Migration.** None. This is a new capability (`lowering/`), not a
 change to existing frontend or sema code. That code has no MLIR/LLVM
-dependency (ARCHITECTURE.md §2), so it stays unaffected.
+dependency (docs/architecture/06_COMPILER_ARCHITECTURE.md §2), so it stays unaffected.
 
 ---
 

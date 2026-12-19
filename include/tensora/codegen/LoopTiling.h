@@ -14,7 +14,7 @@
 // that stamped plan; it does not compute its own policy. This keeps
 // one source of truth for the tile sizes, and this decision stays
 // unit-testable on its own, without any MLIR dependency
-// (ARCHITECTURE.md §2).
+// (docs/architecture/06_COMPILER_ARCHITECTURE.md §2).
 namespace tensora {
 
 struct TilingPlan {

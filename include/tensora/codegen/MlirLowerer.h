@@ -5,7 +5,7 @@
 #include "tensora/codegen/LoopTiling.h"
 #include "tensora/shared/Ir.h"
 
-// Lowers a Typed Computation Graph to MLIR (ARCHITECTURE.md §7.1;
+// Lowers a Typed Computation Graph to MLIR (docs/architecture/06_COMPILER_ARCHITECTURE.md §7.1;
 // INTERFACES.md §5). Each TypedGraph becomes a func.func, using the
 // func/arith/tensor/linalg dialects. Axis names are erased here
 // (ARCH-005): a concrete dim becomes a static tensor dimension, and a

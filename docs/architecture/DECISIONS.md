@@ -135,7 +135,7 @@ cost: the builder and verifier must be kept authoritative together.
 ## ARCH-009 — Two optimization levels + one data-flow analysis
 
 **Problem.** What optimization/analysis does V0.1 need to be a strong
-academic compiler (SSA, data-flow analysis,
+compiler (SSA, data-flow analysis,
 loop transformations, polyhedral)?
 
 **Decision.** V0.1 implements: (1) Level-1 pattern/graph passes over the
@@ -145,7 +145,7 @@ which yields a peak-memory estimate that a decision or report uses; and
 Tensora picks tile sizes from verified shapes and MLIR applies the
 rewrite.
 
-**Rationale.** As an academic compiler, this project's value rests on
+**Rationale.** As a compact compiler, this project's value rests on
 demonstrating SSA, data-flow analysis, and loop
 transformation. Pattern rewrites alone do not cover this well. An
 analysis that feeds a decision, plus a shape-driven loop

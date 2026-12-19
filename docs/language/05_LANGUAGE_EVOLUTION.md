@@ -70,7 +70,7 @@ toward MLOps and workflow orchestration, away from compiler work.
 Model training was split from forward execution. Training needs
 autograd, backward graphs, optimizers, and parameter updates.
 
-This narrowed the academic compiler's scope to forward ML computation for
+This narrowed the compiler's scope to forward ML computation for
 inference only.
 
 ## 5.5 Computation Graph as the Core Abstraction
@@ -83,7 +83,7 @@ This gives a direct path from source to native code:
 source semantics -> typed graph -> graph optimization -> MLIR
 ```
 
-This path also fits the academic compiler's semantic-analysis and code-generation
+This path also fits the compiler's semantic-analysis and code-generation
 requirements better.
 
 ## 5.6 Final Core Philosophy

@@ -9,7 +9,7 @@
 #include "tensora/shared/DimSolver.h"
 #include "tensora/shared/Type.h"
 
-// One contract checker per operator (RM 3.7-3.17; ARCHITECTURE.md §6.2).
+// One contract checker per operator (RM 3.7-3.17; docs/architecture/06_COMPILER_ARCHITECTURE.md §6.2).
 // Each is an attribute-grammar rule: it builds the result TensorType
 // from the operand types, or it reports a diagnostic and returns
 // ctx.types.invalid() (ARCH-007 poisoning). SemanticAnalyzer's dispatch

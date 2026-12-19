@@ -1,4 +1,4 @@
-// Phase 3 semantic tests (RM 3.4-3.19; ARCHITECTURE.md §6). These cover
+// Phase 3 semantic tests (RM 3.4-3.19; docs/architecture/06_COMPILER_ARCHITECTURE.md §6). These cover
 // every required language check and every Tensora-specific operator
 // contract. Each case has its own name (SEM-*, ATT-*, BND-*), matching
 // docs/testing/TEST_MATRIX.md. See tests/support/TestHarness.h for the

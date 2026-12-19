@@ -31,7 +31,7 @@ execution, and production model serving are explicitly out of scope.
 This boundary keeps the language small. It still exposes real compiler
 problems: symbolic shape reasoning, semantic-axis contracts, dataflow
 graph construction, optimization legality, lowering, and native code
-generation. The project bounds its scope to what one academic compiler
+generation. The project bounds its scope to what one compiler
 effort can build, test, and defend end to end. The scope is not wider
 than this just to make the project look more original.
 
@@ -43,7 +43,7 @@ and in research languages such as Dex. Symbolic and dynamic shapes
 appear in TensorFlow, ONNX, and PyTorch's dynamic-shape tracing.
 SSA-form IRs and loop tiling are standard compiler techniques. MLIR
 and LLVM are existing infrastructure; this project builds on them, and
-does not reinvent them. As an academic compiler, Tensora's contribution
+does not reinvent them. As a compact compiler, Tensora's contribution
 is this: a coherent, complete, end-to-end compiler, in which an
 original declarative source language is checked by a from-scratch
 semantic analyzer. The compiler explains the semantic information it
@@ -96,7 +96,7 @@ erases the information only at the point where a lower representation
 
 Tensora does not aim to replace production ML frameworks. It is a
 small language, built on purpose, to explore these compiler ideas end
-to end in one academic compiler.
+to end in one compiler.
 
 ## 1.2 The Problem: Programming ML Computation Graphs
 
@@ -186,7 +186,7 @@ Version 1 describes forward ML computation only. It does **not**
 provide automatic differentiation, backpropagation, optimizer updates,
 training loops, dataset loaders, checkpointing, distributed execution,
 production serving, or mandatory GPU support. These are excluded
-on purpose, to keep the academic compiler *complete*, instead of
+on purpose, to keep the compiler *complete*, instead of
 turning it into an incomplete ML framework. Section 12 lists what is
 core and what is a future extension.
 
@@ -824,7 +824,7 @@ Tensors; shape types; symbolic dimensions; named axes; computation
 graphs; static shape inference; operator fusion; MLIR or LLVM
 lowering. The project does not claim any of these as novel.
 
-## 9.5 The Academic Compiler's Contribution
+## 9.5 The Compiler's Contribution
 
 Tensora's contribution is the **coherent path from verified ML
 semantics to downstream compiler analysis and optimization**, built end
@@ -1013,7 +1013,7 @@ tensora --emit-llvm   file.tns     # generated LLVM IR
 tensora file.tns -o program        # native executable
 ```
 
-These commands support both learning-oriented demonstrations of the academic compiler and
+These commands support both learning-oriented demonstrations of the compiler and
 day-to-day compiler debugging.
 
 --------------------------------------------------------------------------
@@ -1059,7 +1059,7 @@ the frozen v1 language. See the roadmap for details.
 Tensora is a small declarative language for forward ML computation.
 Its static semantics, named axes, and explicit graph structure feed
 directly into graph-level optimization, and into MLIR/LLVM lowering.
-As an academic compiler, the required result is a complete pipeline: from source,
+As a compact compiler, the required result is a complete pipeline: from source,
 through a symbolic shape-and-contract checker, an explain facility,
 graph-level optimizations, and MLIR/LLVM, to native CPU execution — all
 exercised by a corpus of valid and invalid ML programs. Tensora claims

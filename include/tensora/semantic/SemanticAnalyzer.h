@@ -11,7 +11,7 @@
 #include "tensora/shared/DimSolver.h"
 #include "tensora/shared/Type.h"
 
-// Drives semantic analysis (ARCHITECTURE.md §6). It resolves names,
+// Drives semantic analysis (docs/architecture/06_COMPILER_ARCHITECTURE.md §6). It resolves names,
 // infers types and shapes through the operator contracts
 // (semantic/Contracts.h), and builds a Typed Computation Graph. It
 // never depends on MLIR or LLVM.

@@ -1,4 +1,4 @@
-// CodegenDriver (ARCH-009/ARCHITECTURE.md "BackendPipeline"). This
+// CodegenDriver (ARCH-009; docs/architecture/06_COMPILER_ARCHITECTURE.md "BackendPipeline"). This
 // compiles the same hand-built MLP TypedGraph LOW-E2E-MLP uses, all
 // the way to a real native object file, through LLVM's TargetMachine,
 // not the JIT. This lets NATIVE-001 link it and run it as an ahead-

@@ -97,7 +97,7 @@ fixed further here since forcing `NoViableAltException` would require
 deliberately engineering an unrealistic grammar state rather than testing
 real language behavior.
 
-## Semantic — required academic-compiler checks (RM 3.6, 3.8, 3.7–3.17)
+## Semantic — required compiler checks (RM 3.6, 3.8, 3.7–3.17)
 
 | ID | RM | Kind | Case | Result | Status | Test |
 |----|----|----|----|----|----|----|
@@ -278,7 +278,9 @@ cases).
 
 **Measured tile-size evidence** (`tools/benchmark_matmul_tiling`, not a
 CTest case — a reporting tool, best-of-5-runs per config, this
-machine, 1024x1024x1024 f32 matmul):
+machine, 1024x1024x1024 f32 matmul; an earlier run -- the top-level
+README's table holds two later runs (Intel i7-13700H, WSL2), 1.82x to
+1.99x across the three tile sizes):
 
 | config | seconds (best of 5) | vs. untiled |
 |---|---|---|

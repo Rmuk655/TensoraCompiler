@@ -2,7 +2,7 @@
 
 ## 4.1 Objectives
 
-Deliver a complete Tensora academic compiler by its deadline while
+Deliver a complete Tensora compiler while
 concentrating engineering effort on semantic analysis and code
 generation/optimization.
 
@@ -101,7 +101,7 @@ Complete documentation, tests, demos, report, source listing.
 -   100-case semantic corpus;
 -   Transformer feed-forward block;
 -   multi-head attention (whitepaper Section 10.4 -- frozen core-operator
-    form; this is part of the graded v1 language, not a stretch goal).
+    form; this is part of the core v1 language, not a stretch goal).
 
 ### Tier C -- Research/Open-Source Extensions
 
@@ -120,7 +120,7 @@ Complete documentation, tests, demos, report, source listing.
 Code-generation assistance can accelerate implementation, but Tier C is
 never allowed to compromise Tier A correctness.
 
-## 4.5a Status as of Final Submission
+## 4.5a Status at v1 Release
 
 The project completes all Tier A items: MLP, core tensor semantics,
 matmul/linear/relu/reshape/transpose, basic CNN operations, semantic

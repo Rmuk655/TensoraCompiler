@@ -7,7 +7,7 @@
 #include "tensora/shared/Ir.h"
 #include "tensora/shared/Type.h"
 
-// Level-1 graph optimization (RM 3.21; ARCHITECTURE.md §6a): the six
+// Level-1 graph optimization (RM 3.21; docs/architecture/06_COMPILER_ARCHITECTURE.md §6a): the six
 // frozen v1 passes over the SSA Typed Computation Graph. Every pass
 // must preserve the observable `return` value of the graph, for all
 // inputs that satisfy the checked program's semantics (RM 3.21). See

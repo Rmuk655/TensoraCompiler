@@ -143,7 +143,7 @@ target_link_libraries(tensora_parser PUBLIC tensora_lexer)
 # types and the Typed Computation Graph (used by more than one phase).
 # semantic/ holds the symbol table, the operator contracts, and the
 # analyzer driver. This library has no MLIR/LLVM dependency
-# (ARCHITECTURE.md §2).
+# (docs/architecture/06_COMPILER_ARCHITECTURE.md §2).
 add_library(tensora_semantic
   src/shared/Type.cpp
   src/shared/DimSolver.cpp
@@ -156,13 +156,13 @@ target_link_libraries(tensora_semantic PUBLIC tensora_parser)
 
 # Optimization phase (RM 3.21): the Level-1 graph passes, plus the
 # tensor-liveness analysis. Plain C++ over the TCG. No MLIR/LLVM
-# dependency (ARCHITECTURE.md §2).
+# dependency (docs/architecture/06_COMPILER_ARCHITECTURE.md §2).
 add_library(tensora_optimization src/optimization/GraphPasses.cpp src/optimization/Liveness.cpp)
 target_include_directories(tensora_optimization PUBLIC ${CMAKE_SOURCE_DIR}/include)
 target_link_libraries(tensora_optimization PUBLIC tensora_semantic)
 
 # Codegen phase: the MLIR/LLVM backend (INTEG-003 pins LLVM/MLIR 21, apt
-# packages). Only codegen/ touches MLIR/LLVM headers (ARCHITECTURE.md
+# packages). Only codegen/ touches MLIR/LLVM headers (docs/architecture/06_COMPILER_ARCHITECTURE.md
 # §2); semantic/ and shared/ above never do. This block must come
 # before tensora_codegen below, which needs MLIR_INCLUDE_DIRS and the
 # MLIR imported target.
@@ -183,8 +183,8 @@ add_definitions(${LLVM_DEFINITIONS})
 find_library(MLIR_C_RUNNER_UTILS_LIB mlir_c_runner_utils PATHS ${LLVM_LIBRARY_DIR} ${MLIR_LIBRARY_DIR} REQUIRED)
 message(STATUS "Found mlir_c_runner_utils: ${MLIR_C_RUNNER_UTILS_LIB}")
 
-# TCG -> MLIR (ARCHITECTURE.md §7.1). Only this library touches MLIR/
-# LLVM headers (ARCHITECTURE.md §2).
+# TCG -> MLIR (docs/architecture/06_COMPILER_ARCHITECTURE.md §7.1). Only this library touches MLIR/
+# LLVM headers (docs/architecture/06_COMPILER_ARCHITECTURE.md §2).
 add_library(tensora_codegen
   src/codegen/DialectSetup.cpp
   src/codegen/MlirLowerer.cpp
